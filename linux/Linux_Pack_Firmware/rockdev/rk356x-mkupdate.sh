@@ -24,7 +24,7 @@ ALIGN()
 }
 
 ROOTFS_LAST=$(grep "rootfs:grow" Image/parameter.txt)
-if [ -z "${ROOTFS_LAST}" ]
+if [ -z "${ROOTFS_LAST}" -a "x$RK_RESIZE_ROOTFS" == "xYES" ]
 then
 echo "Resize rootfs partition size"
 FILE_P=$(readlink -f Image/rootfs.img)
